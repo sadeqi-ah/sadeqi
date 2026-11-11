@@ -18,8 +18,8 @@ const pages: Item[] = [
   { label: 'Projects', hint: '~/projects', to: '/projects', group: 'pages' },
   { label: 'Research', hint: '~/research', to: '/research', group: 'pages' },
   { label: 'Writing', hint: '~/writing', to: '/writing', group: 'pages' },
-  { label: 'Favourite music', hint: '~/music', to: '/music', group: 'pages' },
-  { label: 'Films & series', hint: '~/films', to: '/films', group: 'pages' },
+  // { label: 'Favourite music', hint: '~/music', to: '/music', group: 'pages' },
+  // { label: 'Films & series', hint: '~/films', to: '/films', group: 'pages' },
   { label: 'Guestbook — message in a bottle', hint: '~/guestbook', to: '/guestbook', group: 'pages' },
   { label: 'RSS feed', hint: '/rss.xml', to: '/rss.xml', group: 'pages' },
 ]

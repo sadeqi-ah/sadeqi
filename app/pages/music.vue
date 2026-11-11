@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
-import type { PlaylistTrack } from '~~/server/api/playlist.get'
+// import type { PlaylistTrack } from '~~/server/api/playlist.get'
 
 // The whole Spotify playlist linked in content/media.yml.
-const { data: playlist } = await useFetch('/api/playlist')
-const playing = ref<PlaylistTrack | null>(null)
+// const { data: playlist } = await useFetch('/api/playlist')
+// const playing = ref<PlaylistTrack | null>(null)
 
 useSeoMeta({ title: 'Favourite music — AmirHossein Sadeghi', description: 'Songs on repeat.' })
 </script>
@@ -16,12 +16,12 @@ useSeoMeta({ title: 'Favourite music — AmirHossein Sadeghi', description: 'Son
       title="Favourite music"
       lede="Songs on repeat. Tap a row for a 30-second preview — the full songs are on Spotify."
     >
-      <div v-if="playlist" class="actions">
+      <!-- <div v-if="playlist" class="actions">
         <UiButton :to="playlist.url" label="Open in Spotify" :icon="ArrowUpRight01Icon" variant="primary" />
-      </div>
+      </div> -->
     </PageHeader>
 
-    <section v-if="playlist?.tracks.length" class="section">
+    <!-- <section v-if="playlist?.tracks.length" class="section">
       <PlayingLabel
         :label="`${playlist.tracks.length} tracks`"
         :playing="playing"
@@ -30,7 +30,7 @@ useSeoMeta({ title: 'Favourite music — AmirHossein Sadeghi', description: 'Son
       />
       <TrackList v-model:current="playing" :tracks="playlist.tracks" :initial="playlist.tracks.length" />
     </section>
-    <p v-else class="empty">The playlist couldn't be loaded — try it on Spotify.</p>
+    <p v-else class="empty">The playlist couldn't be loaded — try it on Spotify.</p> -->
 
     <SiteFooter />
   </main>

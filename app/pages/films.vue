@@ -1,16 +1,16 @@
 <script setup lang="ts">
 // Favourite films & series from content/media.yml, posters looked up server-side.
-const { data: favourites } = await useFetch('/api/favourites')
+// const { data: favourites } = await useFetch('/api/favourites')
 
-const filters = ['all', 'film', 'series'] as const
-const active = ref<(typeof filters)[number]>('all')
-const visible = computed(() =>
-  (favourites.value ?? []).filter(f => active.value === 'all' || f.kind === active.value),
-)
-const count = (k: (typeof filters)[number]) =>
-  (favourites.value ?? []).filter(f => k === 'all' || f.kind === k).length
-const chipLabel = (k: (typeof filters)[number]) =>
-  `${k === 'all' ? 'all' : k === 'film' ? 'films' : 'series'} · ${count(k)}`
+// const filters = ['all', 'film', 'series'] as const
+// const active = ref<(typeof filters)[number]>('all')
+// const visible = computed(() =>
+//   (favourites.value ?? []).filter(f => active.value === 'all' || f.kind === active.value),
+// )
+// const count = (k: (typeof filters)[number]) =>
+//   (favourites.value ?? []).filter(f => k === 'all' || f.kind === k).length
+// const chipLabel = (k: (typeof filters)[number]) =>
+//   `${k === 'all' ? 'all' : k === 'film' ? 'films' : 'series'} · ${count(k)}`
 
 useSeoMeta({ title: 'Favourite films & series — AmirHossein Sadeghi', description: 'Films and series I keep coming back to.' })
 </script>
@@ -22,7 +22,7 @@ useSeoMeta({ title: 'Favourite films & series — AmirHossein Sadeghi', descript
       title="Films & series"
       lede="The ones I keep coming back to, and recommend whenever someone asks."
     >
-      <div class="filters" role="toolbar" aria-label="Filter films and series">
+      <!-- <div class="filters" role="toolbar" aria-label="Filter films and series">
         <UiChip
           v-for="f in filters"
           :key="f"
@@ -32,12 +32,12 @@ useSeoMeta({ title: 'Favourite films & series — AmirHossein Sadeghi', descript
           :aria-pressed="active === f"
           @click="active = f"
         />
-      </div>
+      </div> -->
     </PageHeader>
 
     <!-- keyed on the filter so the grid reveals again when it changes -->
-    <FavouriteGrid v-if="visible.length" :key="active" :items="visible" />
-    <p v-else class="empty">Nothing here yet — check back soon.</p>
+    <!-- <FavouriteGrid v-if="visible.length" :key="active" :items="visible" />
+    <p v-else class="empty">Nothing here yet — check back soon.</p> -->
 
     <SiteFooter />
   </main>

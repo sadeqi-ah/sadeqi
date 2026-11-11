@@ -82,6 +82,12 @@ export default defineNuxtConfig({
     },
   },
 
+  // music & films are hidden for now: send direct visits home
+  routeRules: {
+    '/music': { redirect: '/' },
+    '/films': { redirect: '/' },
+  },
+
   nitro: {
     // guestbook bottles (server/utils/bottleStore.ts). A folder on disk for
     // local dev and the Node server; a Cloudflare KV namespace (binding

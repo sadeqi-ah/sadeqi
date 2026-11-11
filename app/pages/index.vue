@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import type { PlaylistTrack } from '~~/server/api/playlist.get'
+// import type { PlaylistTrack } from '~~/server/api/playlist.get'
 import { HugeiconsIcon } from '@hugeicons/vue'
 import { Location01Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'
 
 const { data: site } = await useSite()
 
 const { data } = await useAsyncData('home', async () => {
-  const [intro, now, projects, papers, posts, media] = await Promise.all([
+  const [intro, now, projects, papers, posts] = await Promise.all([
     queryCollection('pages').path('/pages').first(),
     queryCollection('now').first(),
     queryCollection('projects').order('order', 'ASC').limit(3).all(),
     queryCollection('papers').where('featured', '=', true).order('year', 'DESC').all(),
     queryCollection('posts').where('draft', '=', false).order('date', 'DESC').limit(3).all(),
-    queryCollection('media').first(),
+    // queryCollection('media').first(),
   ])
-  return { intro, now, projects, papers, posts, media }
+  return { intro, now, projects, papers, posts }
 })
 
 useSeoMeta({
@@ -24,12 +24,12 @@ useSeoMeta({
 })
 
 // Tracks come straight from the Spotify playlist linked in media.yml.
-const { data: playlist } = await useFetch('/api/playlist')
+// const { data: playlist } = await useFetch('/api/playlist')
 // Favourite films & series, with posters looked up server-side.
-const { data: favourites } = await useFetch('/api/favourites')
-const playing = ref<PlaylistTrack | null>(null)
-const HOME_TRACKS = 6
-const HOME_FILMS = 4
+// const { data: favourites } = await useFetch('/api/favourites')
+// const playing = ref<PlaylistTrack | null>(null)
+// const HOME_TRACKS = 6
+// const HOME_FILMS = 4
 </script>
 
 <template>
@@ -121,7 +121,7 @@ const HOME_FILMS = 4
     </section>
 
     <!-- Favourite music (the Spotify playlist): a few here, the rest on /music -->
-    <section v-if="playlist?.tracks.length" class="section">
+    <!-- <section v-if="playlist?.tracks.length" class="section">
       <PlayingLabel label="Favourite music" :playing="playing" action="View all →" to="/music" />
       <LazyTrackList
         v-model:current="playing"
@@ -129,15 +129,14 @@ const HOME_FILMS = 4
         :tracks="playlist.tracks.slice(0, HOME_TRACKS)"
         :initial="HOME_TRACKS"
       />
-      <!-- the rows only play 30s previews; the full songs live on Spotify -->
       <a :href="playlist.url" target="_blank" rel="noopener" class="out-link">Open in Spotify ↗</a>
-    </section>
+    </section> -->
 
     <!-- Favourite films & series: the first few here, the rest on /films -->
-    <section v-if="favourites?.length" class="section">
+    <!-- <section v-if="favourites?.length" class="section">
       <SectionLabel label="Favourite films & series" action="View all →" to="/films" />
       <LazyFavouriteGrid hydrate-on-visible :items="favourites.slice(0, HOME_FILMS)" />
-    </section>
+    </section> -->
 
     <LazySiteFooter hydrate-on-visible />
   </main>
