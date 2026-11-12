@@ -1,3 +1,8 @@
+<script lang="ts">
+// module scope: lives for the whole page load, survives remounts
+let peekedThisLoad = false
+</script>
+
 <script setup lang="ts">
 /**
  * The portrait on the home page. It comes into focus like a lens pulling
@@ -8,10 +13,38 @@
  * the compositor: a pre-blurred copy (static blur, painted once) fades out
  * over the sharp photo while the image settles from a slight zoom. Held by
  * the load gate (main.css) like the rest of the hero.
+ *
+ * Two-sided: with a `back` image it's a card you can flip (click, tap or
+ * Enter) to see the other side. The tilt lives on the frame, the flip on the
+ * card inside it, so they never fight over one transform.
  */
-withDefaults(defineProps<{ src: string, alt: string, delay?: number }>(), { delay: 0 })
+const props = withDefaults(defineProps<{ src: string, alt: string, back?: string, backAlt?: string, delay?: number }>(), { delay: 0 })
 
 const root = ref<HTMLElement>()
+const flipped = ref(false)
+let peeking: ReturnType<typeof setTimeout>[] = []
+const stopPeek = () => { peeking.forEach(clearTimeout); peeking = [] }
+const flip = () => {
+  if (!props.back) return
+  stopPeek() // a click during the intro takes over
+  flipped.value = !flipped.value
+}
+
+// On each page load, show there's another side: after the focus pull lands,
+// the card turns over, holds the illustration for a beat, and turns back.
+// Not again when coming back to home through the site's own links.
+onMounted(async () => {
+  if (!props.back || peekedThisLoad) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  peekedThisLoad = true
+  await whenAppReady()
+  const start = props.delay + 1500 // after the focus pull (1.4s) settles
+  peeking = [
+    setTimeout(() => { flipped.value = true }, start),
+    setTimeout(() => { flipped.value = false }, start + 1700),
+  ]
+})
+onBeforeUnmount(stopPeek)
 
 // pointer tilt + glare
 function onMove(e: PointerEvent) {
@@ -32,13 +65,31 @@ function onLeave() {
 
 <template>
   <div class="stage" @pointermove="onMove" @pointerleave="onLeave">
-    <figure ref="root" class="portrait" :style="{ '--delay': `${delay}ms` }">
-      <div class="lens">
-        <img class="photo" :src="src" :alt="alt" width="312" height="426" fetchpriority="high">
-        <img class="soft" :src="src" alt="" aria-hidden="true" width="312" height="426">
+    <component
+      :is="back ? 'button' : 'figure'"
+      ref="root"
+      class="portrait"
+      :class="{ flippable: !!back }"
+      :type="back ? 'button' : undefined"
+      :aria-label="back ? (flipped ? 'Show photo' : 'Show illustration') : undefined"
+      :aria-pressed="back ? flipped : undefined"
+      :style="{ '--delay': `${delay}ms` }"
+      @click="flip"
+    >
+      <div class="card" :class="{ flipped }">
+        <div class="face front" :aria-hidden="flipped || undefined">
+          <div class="lens">
+            <img class="photo" :src="src" :alt="alt" width="312" height="426" fetchpriority="high">
+            <img class="soft" :src="src" alt="" aria-hidden="true" width="312" height="426">
+          </div>
+          <span class="glare" aria-hidden="true" />
+        </div>
+        <div v-if="back" class="face back" :aria-hidden="!flipped || undefined">
+          <img class="art" :src="back" :alt="backAlt ?? alt" width="328" height="440" loading="lazy" decoding="async">
+          <span class="glare" aria-hidden="true" />
+        </div>
       </div>
-      <span class="glare" aria-hidden="true" />
-    </figure>
+    </component>
   </div>
 </template>
 
@@ -47,17 +98,21 @@ function onLeave() {
 .portrait {
   --rx: 0deg;
   --ry: 0deg;
-  position: relative;
-  width: 104px;
-  aspect-ratio: 104 / 136;
-  margin: 0;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow:
+  --shadow-rest:
     0 0 0 1px var(--hairline),
     0 1px 2px var(--hairline),
     0 12px 28px -14px var(--shadow);
+  position: relative;
+  display: block;
+  width: 104px;
+  aspect-ratio: 104 / 136;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  transform-style: preserve-3d;
   transform: rotate(2.5deg) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 0.7s var(--ease-spring), box-shadow 0.4s var(--ease-out);
   will-change: transform;
@@ -65,10 +120,43 @@ function onLeave() {
 .stage:hover .portrait {
   transform: rotate(0deg) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04);
   transition: transform 0.25s var(--ease-out), box-shadow 0.4s var(--ease-out);
-  box-shadow:
+  --shadow-rest:
     0 0 0 1px var(--hairline),
     0 2px 4px var(--hairline),
     0 22px 40px -16px var(--shadow);
+}
+.flippable { cursor: pointer; }
+.flippable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.flippable:active .card { scale: 0.97; }
+
+/* the card turns over; each face hides its back so only one shows */
+.card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-spring), scale 0.2s var(--ease-out);
+}
+.card.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow 0.4s var(--ease-out);
+}
+.card { border-radius: inherit; }
+.back { transform: rotateY(180deg); background: #f6f1e8; }
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
 }
 
 /* the lens: zoomed in a touch, settles to rest as focus lands */
@@ -122,6 +210,7 @@ function onLeave() {
 }
 @media (prefers-reduced-motion: reduce) {
   .portrait, .stage:hover .portrait { transform: none; }
+  .card { transition: none; }
   .soft { display: none; }
 }
 </style>
