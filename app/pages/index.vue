@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // import type { PlaylistTrack } from '~~/server/api/playlist.get'
 import { HugeiconsIcon } from '@hugeicons/vue'
-import { Location01Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'
+import { Location01Icon } from '@hugeicons/core-free-icons'
 
 const { data: site } = await useSite()
 
@@ -61,7 +61,7 @@ useSeoMeta({
       <div class="actions" style="--i: 3">
         <SocialLinks />
         <span class="spacer" />
-        <UiButton label="Leave a note" :icon="PencilEdit01Icon" to="/guestbook" />
+        <GuestbookCta />
       </div>
     </section>
 
@@ -74,18 +74,13 @@ useSeoMeta({
     <!-- Projects -->
     <section class="section">
       <SectionLabel label="Projects" action="View all →" to="/projects" />
-      <div v-reveal class="list">
-        <LazyListRow
-          hydrate-on-visible
-          v-for="p in data?.projects"
-          :key="p.title"
-          :icon="p.logo ?? true"
-          :title="p.title"
-          :description="p.short"
-          :meta="p.year"
-          to="/projects"
-        />
-      </div>
+      <LazyProjectHoverList v-if="data?.projects" hydrate-on-visible :projects="data.projects" to="/projects" />
+    </section>
+
+    <!-- GitHub activity -->
+    <section class="section">
+      <SectionLabel label="Activity" action="GitHub ↗" :to="site?.socials.github" />
+      <LazyGithubHeatmap hydrate-on-visible />
     </section>
 
     <!-- Research -->
