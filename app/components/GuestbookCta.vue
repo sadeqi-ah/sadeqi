@@ -8,8 +8,7 @@
 import { HugeiconsIcon } from '@hugeicons/vue'
 import { PencilEdit01Icon } from '@hugeicons/core-free-icons'
 
-const { data } = useFetch('/api/bottles', { server: false, lazy: true, pick: ['total'] })
-const count = computed(() => data.value?.total ?? 0)
+const count = useBottleCount()
 </script>
 
 <template>

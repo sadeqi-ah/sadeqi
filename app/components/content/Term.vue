@@ -42,6 +42,9 @@ const iconStyle = computed(() => props.icon ? { maskImage: `url(/svg/tech/${prop
   box-shadow: 0 0 0 3px var(--surface);
   text-decoration-color: transparent;
 }
+/* the logo is an inline-block: without this the line may break between it
+   and the word, and the logo would grow at the end of the previous line */
+.term.branded { white-space: nowrap; }
 .term.branded:hover,
 .term.branded:focus-visible {
   color: var(--brand);

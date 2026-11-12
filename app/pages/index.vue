@@ -48,7 +48,7 @@ useSeoMeta({
             <LocalClock v-if="site" :timezone="site.timezone" />
           </p>
         </div>
-        <HeroPortrait src="/amir-sm.webp" :alt="site?.name ?? 'Portrait'" :delay="120" />
+        <HeroPortrait src="/amir-sm.webp" back="/amir-toon-sm.webp" :alt="site?.name ?? 'Portrait'" :back-alt="`${site?.name ?? 'Portrait'}, illustrated`" :delay="120" />
       </div>
 
       <ContentRenderer v-if="data?.intro" :value="data.intro" class="intro" style="--i: 1" />
@@ -71,16 +71,16 @@ useSeoMeta({
       <LazyNowCard hydrate-on-visible :items="data.now.items" />
     </section>
 
-    <!-- Projects -->
-    <section class="section">
-      <SectionLabel label="Projects" action="View all →" to="/projects" />
-      <LazyProjectHoverList v-if="data?.projects" hydrate-on-visible :projects="data.projects" to="/projects" />
-    </section>
-
     <!-- GitHub activity -->
     <section class="section">
       <SectionLabel label="Activity" action="GitHub ↗" :to="site?.socials.github" />
       <LazyGithubHeatmap hydrate-on-visible />
+    </section>
+
+    <!-- Projects -->
+    <section class="section">
+      <SectionLabel label="Projects" action="View all →" to="/projects" />
+      <LazyProjectHoverList v-if="data?.projects" hydrate-on-visible :projects="data.projects" to="/projects" />
     </section>
 
     <!-- Research -->
@@ -113,6 +113,12 @@ useSeoMeta({
           :to="post.path"
         />
       </div>
+    </section>
+
+    <!-- Guestbook: show what's behind "Leave a note" -->
+    <section class="section">
+      <SectionLabel label="Guestbook" action="Set sail →" to="/guestbook" />
+      <LazyGuestbookTeaser hydrate-on-visible />
     </section>
 
     <!-- Favourite music (the Spotify playlist): a few here, the rest on /music -->

@@ -114,7 +114,6 @@ const months = computed(() => {
   aspect-ratio: 1;
   border-radius: 2px;
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--hairline);
 }
 .day.empty { visibility: hidden; }
 .day.l1 { background: color-mix(in srgb, var(--success) 28%, var(--surface)); }
@@ -122,21 +121,25 @@ const months = computed(() => {
 .day.l3 { background: color-mix(in srgb, var(--success) 76%, var(--surface)); }
 .day.l4 { background: var(--success); }
 
-/* cells pop in week by week, left to right */
-.grid .day {
-  transform: scale(0.2);
-  opacity: 0;
-  transition:
-    transform 0.45s var(--ease-spring) calc(var(--w) * 12ms),
-    opacity 0.3s var(--ease-out) calc(var(--w) * 12ms);
+/* Cells pop in week by week, left to right. The stagger is an animation,
+   not a transition delay: a delay on the transition would also hold back the
+   shrink after a hover (up to ~0.6s on the last weeks). `backwards` fill
+   only covers the wait before each cell starts, so once it has played the
+   hover transition owns the transform again. */
+.grid .day { opacity: 0; transition: transform 0.2s var(--ease-out); }
+.heatmap[data-revealed] .grid.ready .day {
+  opacity: 1;
+  animation: pop 0.45s var(--ease-spring) calc(var(--w) * 12ms) backwards;
 }
-.heatmap[data-revealed] .grid.ready .day { transform: none; opacity: 1; }
 .heatmap[data-revealed] .grid.ready .day:hover {
   transform: scale(1.6);
-  transition-delay: 0s;
+  transition-duration: 0.12s;
   position: relative;
   z-index: 1;
   box-shadow: 0 0 0 1px var(--bg);
+}
+@keyframes pop {
+  from { transform: scale(0.2); opacity: 0; }
 }
 
 .foot {
@@ -153,7 +156,7 @@ const months = computed(() => {
 .legend .day { width: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid .day { transition: none; transform: none; opacity: 1; }
+  .grid .day, .heatmap[data-revealed] .grid.ready .day { animation: none; opacity: 1; }
 }
 @media (max-width: 520px) {
   .heatmap { padding: 12px; --gap: 3px; }
