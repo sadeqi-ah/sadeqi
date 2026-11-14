@@ -17,10 +17,44 @@ const { data } = await useAsyncData('home', async () => {
   return { intro, now, projects, papers, posts }
 })
 
-useSeoMeta({
+usePageSeo({
   title: 'AmirHossein Sadeghi — from pixels to packets',
   ogTitle: 'AmirHossein Sadeghi',
   description: 'Software developer moving into networking. Research on consensus in low-power wireless and ad-hoc networks.',
+  path: '/',
+  image: '/og-home.jpg',
+  imageAlt: 'Portrait of AmirHossein Sadeghi next to the words "From pixels to packets."',
+  type: 'profile',
+})
+
+// structured data: who this site is about
+const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, '')
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          '@id': `${siteUrl}/#me`,
+          name: 'AmirHossein Sadeghi',
+          url: siteUrl,
+          image: `${siteUrl}/amir.webp`,
+          jobTitle: 'Software developer',
+          description: 'Software developer moving into networking. Research on consensus in low-power wireless and ad-hoc networks.',
+          address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },
+          sameAs: [
+            'https://github.com/sadeqi-ah',
+            'https://x.com/eysaaad',
+            'https://t.me/sadeqi_ah',
+            'https://instagram.com/sadeqi_ah',
+          ],
+        },
+        { '@type': 'WebSite', '@id': `${siteUrl}/#site`, url: siteUrl, name: 'AmirHossein Sadeghi', inLanguage: 'en', publisher: { '@id': `${siteUrl}/#me` } },
+      ],
+    }),
+  }],
 })
 
 // Tracks come straight from the Spotify playlist linked in media.yml.

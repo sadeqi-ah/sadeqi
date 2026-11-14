@@ -40,6 +40,12 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'From pixels to packets — networking, research and the things I build.' },
         { name: 'theme-color', content: '#fafaf9' },
+        { name: 'author', content: 'AmirHossein Sadeghi' },
+        { name: 'robots', content: 'index, follow, max-image-preview:large' },
+        { property: 'og:site_name', content: 'AmirHossein Sadeghi' },
+        { property: 'og:locale', content: 'en_US' },
+        { name: 'twitter:site', content: '@eysaaad' },
+        { name: 'twitter:creator', content: '@eysaaad' },
       ],
       script: [
         { innerHTML: THEME, tagPosition: 'head' },
@@ -67,6 +73,10 @@ export default defineNuxtConfig({
     visitorsRevealAt: 1000,
     visitorsSalt: '',
     visitorsOwnerKey: '',
+    public: {
+      // absolute origin for canonical and Open Graph URLs; set NUXT_PUBLIC_SITE_URL to the real domain
+      siteUrl: 'https://sadeqi.pages.dev',
+    },
   },
 
   fonts: {

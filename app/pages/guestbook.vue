@@ -7,9 +7,13 @@
 // no layout, and no page transition: the game fades itself in
 definePageMeta({ layout: false, pageTransition: false })
 
-useSeoMeta({
+usePageSeo({
   title: 'Message in a bottle — AmirHossein Sadeghi',
+  ogTitle: 'Message in a bottle',
   description: 'Sail an endless sea of little islands, fish messages in bottles out of the water and read them, or write your own and throw it overboard.',
+  path: '/guestbook',
+  image: '/og-guestbook.jpg',
+  imageAlt: 'A small sailboat near a tropical island in a stylized 3D sea',
 })
 </script>
 
