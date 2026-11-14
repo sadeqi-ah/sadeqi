@@ -1,6 +1,7 @@
 # Cloudflare Pages config. Create the two resources once, paste their ids below:
 #   pnpm dlx wrangler kv namespace create BOTTLES
 #   pnpm dlx wrangler d1 create sadeqi-content
+#   pnpm dlx wrangler d1 create sadeqi-stats
 name = "sadeqi"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
@@ -16,3 +17,10 @@ id = "6ded77c08f6446b3a81d0ff6e7fd6df0"
 binding = "DB"
 database_name = "sadeqi-content"
 database_id = "deae1f76-dd66-4f3e-b512-f7d63ba1befd"
+
+# visitor counter (server/utils/visitStore.ts). Replace the id with the one
+# printed by `wrangler d1 create sadeqi-stats`
+[[d1_databases]]
+binding = "STATS"
+database_name = "sadeqi-stats"
+database_id = "54abf7d6-38cc-43e3-b18f-5023b43fcd9f"

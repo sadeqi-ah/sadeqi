@@ -58,6 +58,15 @@ export default defineNuxtConfig({
     tmdbKey: '',
     // guestbook: hold new bottles until approved; set NUXT_BOTTLES_MODERATE=true
     bottlesModerate: false,
+    // visitor counter (server/api/visits.post.ts), all set via env on Cloudflare:
+    //  NUXT_VISITORS_MODE      hidden | auto | shown. auto stays hidden until REVEAL_AT, then switches itself on
+    //  NUXT_VISITORS_REVEAL_AT threshold for auto
+    //  NUXT_VISITORS_SALT      random string mixed into the daily visitor hash
+    //  NUXT_VISITORS_OWNER_KEY secret: open /?me=<key> once to see the count while hidden and not be counted
+    visitorsMode: 'auto',
+    visitorsRevealAt: 1000,
+    visitorsSalt: '',
+    visitorsOwnerKey: '',
   },
 
   fonts: {
@@ -89,6 +98,17 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    // visitor counter store (server/utils/visitStore.ts): D1 binding STATS on
+    // Cloudflare, a SQLite file for local dev and the Node server
+    experimental: { database: true },
+    database: {
+      stats: isCloudflare
+        ? { connector: 'cloudflare-d1', options: { bindingName: 'STATS' } }
+        : { connector: 'node-sqlite', options: { path: './.data/stats.sqlite' } },
+    },
+    devDatabase: {
+      stats: { connector: 'node-sqlite', options: { path: './.data/stats.sqlite' } },
+    },
     // guestbook bottles (server/utils/bottleStore.ts). A folder on disk for
     // local dev and the Node server; a Cloudflare KV namespace (binding
     // BOTTLES, see wrangler.toml) when building for Cloudflare.
