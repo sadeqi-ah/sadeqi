@@ -46,7 +46,7 @@ useHead({
           address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },
           sameAs: [
             'https://github.com/sadeqi-ah',
-            'https://x.com/eysaaad',
+            'https://x.com/eys4d',
             'https://t.me/sadeqi_ah',
             'https://instagram.com/sadeqi_ah',
           ],

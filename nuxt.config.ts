@@ -44,8 +44,8 @@ export default defineNuxtConfig({
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
         { property: 'og:site_name', content: 'AmirHossein Sadeghi' },
         { property: 'og:locale', content: 'en_US' },
-        { name: 'twitter:site', content: '@eysaaad' },
-        { name: 'twitter:creator', content: '@eysaaad' },
+        { name: 'twitter:site', content: '@eys4d' },
+        { name: 'twitter:creator', content: '@eys4d' },
       ],
       script: [
         { innerHTML: THEME, tagPosition: 'head' },
