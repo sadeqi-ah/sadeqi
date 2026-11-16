@@ -104,6 +104,7 @@ export default defineContentConfig({
         socials: z.object({
           email: z.string(),
           github: z.string(),
+          scholar: z.string(),
           x: z.string(),
           telegram: z.string(),
           instagram: z.string(),

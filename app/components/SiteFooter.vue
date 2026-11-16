@@ -4,7 +4,7 @@
       <NuxtLink to="/" aria-label="Home">
         <SiteSignature size="footer" />
       </NuxtLink>
-      <SocialLinks :order="['instagram', 'telegram', 'x', 'email', 'github']" />
+      <SocialLinks :order="['instagram', 'telegram', 'x', 'email', 'scholar', 'github']" />
     </div>
     <div class="meta">
       <p>© {{ new Date().getFullYear() }} AmirHossein Sadeghi</p>

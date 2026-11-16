@@ -14,7 +14,7 @@ useSeoMeta({ title: 'Research — AmirHossein Sadeghi', description: 'Research o
     <PageHeader
       path="~/research"
       title="Research"
-      lede="I study how distributed systems behave on constrained, imperfect wireless networks. Work in progress; details will land here as it matures."
+      lede="I study how distributed systems behave on constrained, imperfect wireless networks. First paper is out; more on the way."
     >
       <div class="chips">
         <UiChip v-for="tag in interests" :key="tag" :label="tag" />
@@ -22,7 +22,7 @@ useSeoMeta({ title: 'Research — AmirHossein Sadeghi', description: 'Research o
     </PageHeader>
 
     <section v-if="papers?.length" class="section">
-      <SectionLabel label="Papers" action="Google Scholar ↗" to="https://scholar.google.com" />
+      <SectionLabel label="Papers" action="Google Scholar ↗" to="https://scholar.google.com/citations?hl=en&user=wy_2RnoAAAAJ" />
       <YearGroup v-for="[year, items] in years" :key="year" :year="year" class="year">
         <ResearchItem
           v-for="paper in items"

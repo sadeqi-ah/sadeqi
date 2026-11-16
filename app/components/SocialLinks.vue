@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { HugeiconsIcon } from '@hugeicons/vue'
-import { GithubIcon, InstagramIcon, Mail01Icon, NewTwitterIcon, TelegramIcon } from '@hugeicons/core-free-icons'
+import { GithubIcon, GraduationCapIcon, InstagramIcon, Mail01Icon, NewTwitterIcon, TelegramIcon } from '@hugeicons/core-free-icons'
 
-type Key = 'email' | 'github' | 'x' | 'telegram' | 'instagram'
+type Key = 'email' | 'github' | 'scholar' | 'x' | 'telegram' | 'instagram'
 
 const props = withDefaults(defineProps<{ order?: Key[] }>(), {
-  order: () => ['email', 'github', 'x', 'telegram', 'instagram'],
+  order: () => ['email', 'github', 'scholar', 'x', 'telegram', 'instagram'],
 })
 
 const { data: site } = await useSite()
@@ -13,6 +13,7 @@ const { data: site } = await useSite()
 const labels: Record<Key, string> = {
   email: 'Email',
   github: 'GitHub',
+  scholar: 'Google Scholar',
   x: 'X (Twitter)',
   telegram: 'Telegram',
   instagram: 'Instagram',
@@ -21,6 +22,7 @@ const labels: Record<Key, string> = {
 const icons = {
   email: Mail01Icon,
   github: GithubIcon,
+  scholar: GraduationCapIcon,
   x: NewTwitterIcon,
   telegram: TelegramIcon,
   instagram: InstagramIcon,
