@@ -5,7 +5,8 @@ year: "2026"
 category: desktop
 stack: [Swift, SwiftUI, AppKit, React, TypeScript]
 logo: /projects/notchnotch.png
+banner: /projects/notchnotch-banner.webp
 order: 2
 links:
   - label: GitHub ↗
-    href: https://github.com/sadeqi-ah/notchnotch
+    href: https://github.com/NotchNotch/notchnotch

@@ -5,7 +5,8 @@
  * frame, so moving between rows slides the stack to the next one instead of
  * swapping images. The frame tilts a little with horizontal speed.
  *
- * Banner: the project's `thumbnail`, else GitHub's social card for its repo.
+ * Banner: the project's `banner`, else its `thumbnail`, else GitHub's social
+ * card for its repo (a live request that GitHub may rate-limit).
  * Pointer-only; touch devices just get the plain rows.
  */
 interface Project {
@@ -14,12 +15,14 @@ interface Project {
   year: string
   logo?: string
   thumbnail?: string
+  banner?: string
   links?: { label: string, href?: string }[]
 }
 
 const props = defineProps<{ projects: Project[], to?: string }>()
 
 const banner = (p: Project) => {
+  if (p.banner) return p.banner
   if (p.thumbnail) return p.thumbnail
   const repo = p.links?.map(l => l.href?.match(/github\.com\/([^/]+\/[^/?#]+)/)?.[1]).find(Boolean)
   return repo ? `https://opengraph.githubassets.com/1/${repo}` : undefined

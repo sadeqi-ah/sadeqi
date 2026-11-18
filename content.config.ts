@@ -37,6 +37,8 @@ export default defineContentConfig({
         stack: z.array(z.string()),
         links: z.array(link).default([]),
         thumbnail: z.string().optional(),
+        /** 2:1 image for the home page hover preview (e.g. /projects/zeytun-banner.webp); kept local so it never depends on GitHub */
+        banner: z.string().optional(),
         /** square logo/app icon (e.g. /projects/tray-speed.svg); a monogram tile is shown without one */
         logo: z.string().optional(),
         order: z.number().default(0),

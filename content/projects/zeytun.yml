@@ -5,6 +5,7 @@ year: "2026"
 category: desktop
 stack: [Tauri, Rust, SvelteKit, sing-box]
 logo: /projects/zeytun.png
+banner: /projects/zeytun-banner.webp
 order: 1
 links:
   - label: Website ↗

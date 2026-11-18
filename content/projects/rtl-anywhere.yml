@@ -5,6 +5,7 @@ year: "2026"
 category: web
 stack: [TypeScript, JavaScript, Userscript]
 logo: /projects/rtl-anywhere.png
+banner: /projects/rtl-anywhere-banner.webp
 order: 3
 links:
   - label: GitHub ↗
