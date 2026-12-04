@@ -69,6 +69,13 @@ let vel: number[] = []
 let ripples: { x: number, born: number }[] = []
 // rects (canvas px) the wave dims behind so nav text stays readable
 let holes: DOMRect[] = []
+// The nav slides down 8px (nav-in) at a moment that depends on the loader,
+// fonts and idle time, so any one-off measurement can catch it mid-slide and
+// leave the dimmed zone sitting above the pills. Re-measure from the draw
+// loop instead: two getBoundingClientRect calls every 250ms, and any shift
+// (animation, font swap, layout change) corrects itself.
+const HOLES_EVERY_MS = 250
+let holesAt = -Infinity
 
 const cleanups: (() => void)[] = []
 
@@ -140,6 +147,10 @@ function inHole(x: number, y: number) {
 
 function draw(now: number) {
   if (!ctx) return
+  if (now - holesAt > HOLES_EVERY_MS) {
+    measureHoles()
+    holesAt = now
+  }
   const t = now / 1000
   const grow = reduced ? 1 : easeOut(Math.min((now - startedAt) / GROW_MS, 1))
   const maxRows = rows
@@ -323,17 +334,9 @@ onMounted(async () => {
     document.removeEventListener('pointerleave', onLeave)
   })
 
-  // nav pills settle (nav-in animation) and fonts swap in after mount
+  // fonts swap in after mount
   await document.fonts?.ready
   readTheme()
-  // the nav slides down 8px (nav-in) once the load gate opens, which can be
-  // well after mount; measure again when it lands or the dimmed zone sits
-  // above the pills
-  const onNavSettled = (e: AnimationEvent) => {
-    if ((e.target as Element).matches?.('.nav, .nav-wrap .tools')) measureHoles()
-  }
-  document.addEventListener('animationend', onNavSettled)
-  cleanups.push(() => document.removeEventListener('animationend', onNavSettled))
 
   cleanups.push(useSettledStart(start, props.delay))
 })
