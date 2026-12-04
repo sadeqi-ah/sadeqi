@@ -1,7 +1,5 @@
 <script setup lang="ts">
 // import type { PlaylistTrack } from '~~/server/api/playlist.get'
-import { HugeiconsIcon } from '@hugeicons/vue'
-import { Location01Icon } from '@hugeicons/core-free-icons'
 
 const { data: site } = await useSite()
 
@@ -78,7 +76,7 @@ useHead({
             From <em class="serif"><PixelText text="pixels" /></em> to <PacketsText text="packets" />.
           </h1>
           <p class="location">
-            <HugeiconsIcon :icon="Location01Icon" :size="15" aria-hidden="true" />
+            <AzadiIcon :size="18" :stroke-width="1.6" aria-hidden="true" />
             <span>{{ site?.location }}</span>
             <LocalClock v-if="site" :timezone="site.timezone" />
           </p>
