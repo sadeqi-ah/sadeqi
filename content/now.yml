@@ -7,9 +7,10 @@ items:
   - title: NotchNotch — updates, maintenance
     meta: open source · swift · macOS
     progress: 30
-  - title: Low-power networks paper
-    meta: research · in preparation
-    progress: 98
+  - title: "From Cacophony to Consensus: Agreement in Concurrent Transmission Environments"
+    meta: research · submitted
+    progress: 100
+    shipped: "2026-11-25"
   - title: Blockchain on low-power networks
     meta: research · early stage
     progress: 10

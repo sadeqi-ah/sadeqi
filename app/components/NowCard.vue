@@ -1,18 +1,46 @@
 <script setup lang="ts">
-defineProps<{ items: { title: string, meta: string, progress: number }[] }>()
+interface NowItem { title: string, meta: string, progress: number, shipped?: string }
+const props = defineProps<{ items: NowItem[] }>()
+
+// Finished items stay for a week with a "shipped" badge, then drop off.
+const SHIPPED_DAYS = 7
+const DAY = 86_400_000
+
+// The home page is prerendered, so the server's clock is the build time.
+// Carry that timestamp in the payload so hydration renders the same list,
+// then switch to the visitor's clock: anything that expired since the last
+// build disappears without needing a redeploy.
+const builtAt = useState('now-card-time', () => Date.now())
+const now = ref(builtAt.value)
+onMounted(() => { now.value = Date.now() })
+
+function isVisible(item: NowItem) {
+  if (!item.shipped) return true
+  const at = Date.parse(item.shipped)
+  return Number.isNaN(at) || now.value - at < SHIPPED_DAYS * DAY
+}
+
+// shipped ones first: they're the freshest news
+const visible = computed(() => props.items
+  .filter(isVisible)
+  .sort((a, b) => Number(!!b.shipped) - Number(!!a.shipped)))
 </script>
 
 <template>
   <ul v-reveal class="card">
-    <li v-for="(item, i) in items" :key="item.title" class="item" data-marquee-host :style="{ '--i': i, '--target': item.progress }">
-      <span class="arrow">→</span>
+    <li v-for="(item, i) in visible" :key="item.title" class="item" :class="{ shipped: item.shipped }" data-marquee-host :style="{ '--i': i, '--target': item.progress }">
+      <span v-if="item.shipped" class="check" aria-hidden="true">✓</span>
+      <span v-else class="arrow">→</span>
       <MarqueeText class="title" :text="item.title" />
       <span class="meta">{{ item.meta }}</span>
       <span class="spacer" />
-      <span class="bar" role="progressbar" :aria-valuenow="item.progress" aria-valuemin="0" aria-valuemax="100" :aria-label="`${item.title} progress`">
-        <span class="fill" />
-      </span>
-      <span class="pct" aria-hidden="true" />
+      <span v-if="item.shipped" class="badge">shipped</span>
+      <template v-else>
+        <span class="bar" role="progressbar" :aria-valuenow="item.progress" aria-valuemin="0" aria-valuemax="100" :aria-label="`${item.title} progress`">
+          <span class="fill" />
+        </span>
+        <span class="pct" aria-hidden="true" />
+      </template>
     </li>
   </ul>
 </template>
@@ -77,6 +105,23 @@ defineProps<{ items: { title: string, meta: string, progress: number }[] }>()
   transition-delay: calc(var(--i) * 120ms + 200ms);
 }
 .pct::after { content: counter(num) '%'; }
+.check { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+.shipped .title { color: var(--muted); }
+.badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+  transition-delay: calc(var(--i) * 120ms + 200ms);
+}
+[data-revealed] .badge { opacity: 1; transform: none; }
 [data-revealed] .fill { transform: scaleX(1); }
 [data-revealed] .pct { --num: var(--target); }
 

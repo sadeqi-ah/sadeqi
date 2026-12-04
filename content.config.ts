@@ -70,6 +70,8 @@ export default defineContentConfig({
           meta: z.string(),
           progress: z.number().min(0).max(100),
           active: z.boolean().default(false),
+          // ISO date (quoted in YAML). Shown as "shipped" for SHIPPED_DAYS, then hidden
+          shipped: z.string().optional(),
         })),
       }),
     }),

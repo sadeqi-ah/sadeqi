@@ -1,0 +1,9 @@
+title: "From Cacophony to Consensus: Agreement in Concurrent Transmission Environments"
+status: Under review
+venue: Submitted
+year: 2026
+authors: Ahmed Hadi Alghazali, Amir Hossein Sadeghi, Hamed Khanmirza
+featured: true
+links:
+  - label: Simulator (CTSimulator) ↗
+    href: https://github.com/aiot-kntu/ctsimulator
