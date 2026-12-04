@@ -67,8 +67,9 @@ let swell: number[] = []
 let vel: number[] = []
 // click ripples travelling sideways along the wave
 let ripples: { x: number, born: number }[] = []
-// rects (canvas px) the wave dims behind so nav text stays readable
-let holes: DOMRect[] = []
+// rounded rects (canvas px) the wave dims behind so nav text stays readable
+interface Hole { left: number, top: number, right: number, bottom: number, r: number }
+let holes: Hole[] = []
 // The nav slides down 8px (nav-in) at a moment that depends on the loader,
 // fonts and idle time, so any one-off measurement can catch it mid-slide and
 // leave the dimmed zone sitting above the pills. Re-measure from the draw
@@ -119,7 +120,11 @@ function measureHoles() {
   // groups made the left band taller than the right
   holes = [...document.querySelectorAll('.nav .link, .nav-wrap .tools > *')].map((n) => {
     const r = n.getBoundingClientRect()
-    return new DOMRect(r.left - box.left, r.top - box.top, r.width, r.height)
+    // 999px pills clamp to half the height, same as the browser does
+    const radius = Math.min(Number.parseFloat(getComputedStyle(n).borderTopLeftRadius) || 0, r.width / 2, r.height / 2)
+    const left = r.left - box.left
+    const top = r.top - box.top
+    return { left, top, right: left + r.width, bottom: top + r.height, r: radius }
   })
 }
 
@@ -142,17 +147,31 @@ function resize() {
 // How much of a glyph's cell (0..1) the nav pills cover. Dimming by coverage
 // rather than "is the cell centre inside" keeps the band from snapping to the
 // 12px row grid: half-covered rows get half the dim, so the edge hugs the
-// pills, and the 2px gaps between links stay covered.
+// pills. Coverage is sampled on a 4x4 grid inside the cell and tested against
+// the rounded shape, so the dimmed zone has the pills' round ends too.
+const SUB = 4
+function insideHole(h: Hole, px: number, py: number) {
+  // distance past the straight part of the rounded rect, per axis
+  const dx = Math.max(h.left + h.r - px, px - (h.right - h.r), 0)
+  const dy = Math.max(h.top + h.r - py, py - (h.bottom - h.r), 0)
+  return dx * dx + dy * dy <= h.r * h.r
+}
+
 function holeCover(x: number, y: number) {
-  let cover = 0
+  let hits = 0
   for (const h of holes) {
-    const w = Math.min(x + CELL_W, h.right) - Math.max(x, h.left)
-    if (w <= 0) continue
-    const v = Math.min(y + CELL_H, h.bottom) - Math.max(y, h.top)
-    if (v <= 0) continue
-    cover += (w * v) / (CELL_W * CELL_H)
+    // cheap reject before sampling: most cells are nowhere near the nav
+    if (x + CELL_W <= h.left || x >= h.right || y + CELL_H <= h.top || y >= h.bottom) continue
+    for (let i = 0; i < SUB; i++) {
+      const px = x + ((i + 0.5) / SUB) * CELL_W
+      if (px < h.left || px > h.right) continue
+      for (let j = 0; j < SUB; j++) {
+        const py = y + ((j + 0.5) / SUB) * CELL_H
+        if (py >= h.top && py <= h.bottom && insideHole(h, px, py)) hits++
+      }
+    }
   }
-  return Math.min(cover, 1)
+  return Math.min(hits / (SUB * SUB), 1)
 }
 
 function draw(now: number) {
