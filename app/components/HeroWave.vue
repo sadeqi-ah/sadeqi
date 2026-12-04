@@ -114,11 +114,12 @@ function measureHoles() {
   const el = canvas.value
   if (!el) return
   const box = el.getBoundingClientRect()
-  // whole groups, not each link: the 2-4px gaps between pills let single
-  // bright columns through and the dimmed edge looked ragged
-  holes = [...document.querySelectorAll('.nav, .nav-wrap .tools')].map((n) => {
+  // the visible pills themselves (each link, ⌘K, theme), no padding: the
+  // .nav wrapper has 4px padding and .tools has none, so measuring the
+  // groups made the left band taller than the right
+  holes = [...document.querySelectorAll('.nav .link, .nav-wrap .tools > *')].map((n) => {
     const r = n.getBoundingClientRect()
-    return new DOMRect(r.left - box.left - 2, r.top - box.top - 1, r.width + 4, r.height + 2)
+    return new DOMRect(r.left - box.left, r.top - box.top, r.width, r.height)
   })
 }
 
@@ -138,11 +139,20 @@ function resize() {
   measureHoles()
 }
 
-function inHole(x: number, y: number) {
+// How much of a glyph's cell (0..1) the nav pills cover. Dimming by coverage
+// rather than "is the cell centre inside" keeps the band from snapping to the
+// 12px row grid: half-covered rows get half the dim, so the edge hugs the
+// pills, and the 2px gaps between links stay covered.
+function holeCover(x: number, y: number) {
+  let cover = 0
   for (const h of holes) {
-    if (x >= h.x && x <= h.x + h.width && y >= h.y && y <= h.y + h.height) return true
+    const w = Math.min(x + CELL_W, h.right) - Math.max(x, h.left)
+    if (w <= 0) continue
+    const v = Math.min(y + CELL_H, h.bottom) - Math.max(y, h.top)
+    if (v <= 0) continue
+    cover += (w * v) / (CELL_W * CELL_H)
   }
-  return false
+  return Math.min(cover, 1)
 }
 
 function draw(now: number) {
@@ -215,7 +225,7 @@ function draw(now: number) {
       const isTip = depth > 0.78
 
       let alpha = Math.min(1, (isTip ? 0.95 : 0.6) * alphaBoost) * side * (1 - depth * 0.2)
-      if (inHole(cx, y + CELL_H / 2)) alpha *= 0.28
+      alpha *= 1 - 0.72 * holeCover(x, y)
 
       // colour by where the glyph sits on screen, not along its own column:
       // short columns stay blue, only the long drips reach orange
