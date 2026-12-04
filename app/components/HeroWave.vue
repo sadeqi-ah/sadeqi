@@ -107,7 +107,9 @@ function measureHoles() {
   const el = canvas.value
   if (!el) return
   const box = el.getBoundingClientRect()
-  holes = [...document.querySelectorAll('.nav .link, .nav-wrap .tools > *')].map((n) => {
+  // whole groups, not each link: the 2-4px gaps between pills let single
+  // bright columns through and the dimmed edge looked ragged
+  holes = [...document.querySelectorAll('.nav, .nav-wrap .tools')].map((n) => {
     const r = n.getBoundingClientRect()
     return new DOMRect(r.left - box.left - 2, r.top - box.top - 1, r.width + 4, r.height + 2)
   })
@@ -244,6 +246,7 @@ function updateRunning() {
 function start() {
   started = true
   startedAt = performance.now()
+  measureHoles()
   if (reduced) draw(startedAt)
   updateRunning()
 }
@@ -323,7 +326,14 @@ onMounted(async () => {
   // nav pills settle (nav-in animation) and fonts swap in after mount
   await document.fonts?.ready
   readTheme()
-  setTimeout(measureHoles, 800)
+  // the nav slides down 8px (nav-in) once the load gate opens, which can be
+  // well after mount; measure again when it lands or the dimmed zone sits
+  // above the pills
+  const onNavSettled = (e: AnimationEvent) => {
+    if ((e.target as Element).matches?.('.nav, .nav-wrap .tools')) measureHoles()
+  }
+  document.addEventListener('animationend', onNavSettled)
+  cleanups.push(() => document.removeEventListener('animationend', onNavSettled))
 
   cleanups.push(useSettledStart(start, props.delay))
 })
