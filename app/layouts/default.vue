@@ -1,5 +1,14 @@
+<script setup lang="ts">
+const route = useRoute()
+</script>
+
 <template>
   <div class="shell">
+    <!-- home only. Stays mounted and fades out elsewhere (a <Transition>
+         inside <ClientOnly> threw on hydration); it pauses itself while hidden -->
+    <ClientOnly>
+      <HeroWave :active="route.path === '/'" />
+    </ClientOnly>
     <SiteNav />
     <slot />
     <!-- not needed for first paint: hydrate once the browser is idle -->
