@@ -1,0 +1,14 @@
+title: CaratUI
+short: Components for wallets, mini apps and websites
+description: Soft, precise components for wallets, mini apps and websites, made for TON and Telegram and at home anywhere else. A shadcn registry, so the code is copied into your project and is yours to edit. Base components, wallet components with TON Connect and whole pages, in light and dark, right to left, with your choice of icon library.
+year: "2026"
+category: web
+stack: [React, TypeScript, Tailwind CSS, Radix UI, shadcn]
+logo: /projects/caratui.png
+banner: /projects/caratui-banner.webp
+order: 4
+links:
+  - label: Website ↗
+    href: https://sadeqi-ah.github.io/caratui/
+  - label: GitHub ↗
+    href: https://github.com/sadeqi-ah/caratui
