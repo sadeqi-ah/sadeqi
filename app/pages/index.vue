@@ -7,7 +7,7 @@ const { data } = await useAsyncData('home', async () => {
   const [intro, now, projects, papers, posts] = await Promise.all([
     queryCollection('pages').path('/pages').first(),
     queryCollection('now').first(),
-    queryCollection('projects').order('order', 'ASC').limit(3).all(),
+    queryCollection('projects').order('order', 'ASC').limit(4).all(),
     queryCollection('papers').where('featured', '=', true).order('year', 'DESC').all(),
     queryCollection('posts').where('draft', '=', false).order('date', 'DESC').limit(3).all(),
     // queryCollection('media').first(),
