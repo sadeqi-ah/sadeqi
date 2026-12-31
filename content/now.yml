@@ -1,16 +1,13 @@
-updated: Nov 2026
+updated: Dec 2026
 items:
   - title: Zeytun — updates, maintenance, road to stable
     meta: open source · tauri · rust
-    progress: 45
+    progress: 50
     active: true
-  - title: NotchNotch — updates, maintenance
-    meta: open source · swift · macOS
-    progress: 30
   - title: "From Cacophony to Consensus: Agreement in Concurrent Transmission Environments"
     meta: research · submitted
     progress: 100
     shipped: "2026-11-25"
   - title: Blockchain on low-power networks
     meta: research · early stage
-    progress: 10
+    progress: 60
