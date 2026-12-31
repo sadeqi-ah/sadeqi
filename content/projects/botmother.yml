@@ -1,0 +1,14 @@
+title: BotMother
+short: A self-hosted admin panel for Telegram bots
+description: A self-hosted admin panel for Telegram bots. Each bot serves one JSON document that describes itself, and BotMother builds the tables, forms, actions and charts from it. One panel holds all your bots while they keep running on your own servers, with settings, an event timeline, node health, chat replies and alerts. Ships with a Go SDK and a demo shop bot.
+year: "2026"
+category: web
+stack: [Go, PostgreSQL, React, TypeScript, Docker]
+logo: /projects/botmother.png
+banner: /projects/botmother-banner.webp
+order: 5
+links:
+  - label: Website ↗
+    href: https://sadeqi-ah.github.io/BotMother/
+  - label: GitHub ↗
+    href: https://github.com/sadeqi-ah/BotMother
