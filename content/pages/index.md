@@ -3,6 +3,6 @@ title: AmirHossein Sadeghi
 tagline: From pixels to packets.
 ---
 
-Most of my experience is in :term[frontend,]{tip="React · Svelte · Vue"} and I've built the backends of my projects with :term[Node.js]{tip="APIs, workers & CLIs" icon="nodedotjs" color="#5fa04e"} and :term[Rust.]{tip="Tauri desktop apps" icon="rust" color="#e8590c"} Through my studies I've also written :term[C,]{icon="c" color="#00599c"} :term[C++]{icon="cplusplus" color="#00599c"} and :term[Java]{icon="java" color="#ea2d2e"}; :term[Python]{icon="python" color="#3776ab"} and :term[Bash]{icon="gnubash" color="#4eaa25"} are my everyday tools. I've used :term[Linux]{tip="my daily driver" icon="linux" color="#c99a00"} for years.
+I build software end to end: the :selectable[interface], the service behind it, and the :packet[network layer] when the problem goes that deep. I tend to own the whole thing, from the design system to the release.
 
-Right now my focus is networking. My research interests lie in distributed consensus for :highlight[low-power wireless and ad-hoc networks].
+I also research :consensus{text="distributed consensus"} for :highlight[low-power wireless networks].
